@@ -1,0 +1,9 @@
+[submodule "feyncalc-reference/feyncalc"]
+	path = feyncalc-reference/feyncalc
+	url = https://github.com/FeynCalc/feyncalc.git
+[submodule "feyncalc-reference/feynhelpers"]
+	path = feyncalc-reference/feynhelpers
+	url = https://github.com/FeynCalc/feynhelpers.git
+[submodule "feyncalc-reference/feynhelpers-manual"]
+	path = feyncalc-reference/feynhelpers-manual
+	url = https://github.com/FeynCalc/feynhelpers-manual.git

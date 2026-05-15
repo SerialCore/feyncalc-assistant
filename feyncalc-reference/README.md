@@ -1,4 +1,4 @@
-# feyncal-reference/ - External Reference Materials
+# feyncalc-reference/ - External Reference Materials
 
 **Complete FeynCalc and FeynHelpers documentation, source code, and examples**
 
@@ -6,7 +6,7 @@
 
 ## Overview
 
-The `feyncal-reference/` directory contains the complete external reference materials for the FeynCalc project:
+The `feyncalc-reference/` directory contains the complete external reference materials for the FeynCalc project:
 
 - **Total Files**: 4,663 (including git history)
 - **Main Subdirectories**: 3
@@ -18,7 +18,7 @@ The `feyncal-reference/` directory contains the complete external reference mate
 
 ## Directory Structure
 
-### 1. feyncal-reference/feyncalc/
+### 1. feyncalc-reference/feyncalc/
 
 **FeynCalc complete distribution**
 
@@ -67,7 +67,7 @@ feyncalc/
 
 ---
 
-### 2. feyncal-reference/feynhelpers/
+### 2. feyncalc-reference/feynhelpers/
 
 **FeynHelpers complete distribution**
 
@@ -125,7 +125,7 @@ feynhelpers/
 
 ---
 
-### 3. feyncal-reference/feynhelpers-manual/
+### 3. feyncalc-reference/feynhelpers-manual/
 
 **FeynHelpers LaTeX manual with full documentation**
 
@@ -149,39 +149,39 @@ feynhelpers-manual/
 
 ---
 
-## How to Use feyncal-reference/
+## How to Use feyncalc-reference/
 
 ### 1. Function Reference
 
 ```mathematica
 (* Look up a function in FeynCalc *)
-(* Visit: feyncal-reference/feyncalc/Documentation/Markdown/Main/ *)
-(* or: feyncal-reference/feyncalc/FeynCalc/Documentation/Mathematica/Dirac/ *)
+(* Visit: feyncalc-reference/feyncalc/Documentation/Markdown/Main/ *)
+(* or: feyncalc-reference/feyncalc/FeynCalc/Documentation/Mathematica/Dirac/ *)
 ```
 
 ### 2. Tool Configuration
 
 ```mathematica
 (* Configure FIRE *)
-(* Read: feyncal-reference/feynhelpers/Documentation/Mathematica/FIRE/ *)
-(* Examples: feyncal-reference/feynhelpers/Documentation/Examples/ *)
+(* Read: feyncalc-reference/feynhelpers/Documentation/Mathematica/FIRE/ *)
+(* Examples: feyncalc-reference/feynhelpers/Documentation/Examples/ *)
 ```
 
 ### 3. Understand Internal Structures
 
 ```mathematica
 (* Study LorentzIndex, SUNIndex, etc *)
-(* View source: feyncal-reference/feyncalc/FeynCalc/Shared/ *)
+(* View source: feyncalc-reference/feyncalc/FeynCalc/Shared/ *)
 ```
 
 ### 4. Run Official Examples
 
 ```mathematica
 (* Official FeynCalc examples *)
-Get["feyncal-reference/feyncalc/FeynCalc/Examples/QED/Tree/Mathematica/..."]
+Get["feyncalc-reference/feyncalc/FeynCalc/Examples/QED/Tree/Mathematica/..."]
 
 (* Official FeynHelpers examples *)
-Get["feyncal-reference/feynhelpers/Documentation/Examples/..."]
+Get["feyncalc-reference/feynhelpers/Documentation/Examples/..."]
 ```
 
 ---
@@ -212,7 +212,7 @@ Get["feyncal-reference/feynhelpers/Documentation/Examples/..."]
 ### Connection Map
 
 ```
-feyncal-reference/ (Source of Truth)
+feyncalc-reference/ (Source of Truth)
     ↓
     ├─→ feyncalc-core-skill/references/
     ├─→ feyncalc-qed-skill/references/
@@ -226,7 +226,7 @@ feyncal-reference/ (Source of Truth)
 
 ### What the Skills Extract
 
-Each skill extracts domain-specific content from feyncal-reference/:
+Each skill extracts domain-specific content from feyncalc-reference/:
 
 **Core Skill** extracts:
 - Lorentz algebra (vectors, metrics, indices)
@@ -250,7 +250,7 @@ Each skill extracts domain-specific content from feyncal-reference/:
 
 ---
 
-## When to Use feyncal-reference/
+## When to Use feyncalc-reference/
 
 ### ✅ USE THIS FOR:
 
@@ -286,7 +286,7 @@ Each skill extracts domain-specific content from feyncal-reference/:
 
 ## Summary
 
-| Aspect | feyncal-reference/ | feyncalc-*-skill/ |
+| Aspect | feyncalc-reference/ | feyncalc-*-skill/ |
 |--------|-------------------|------------------|
 | **Size** | 4,663 files (huge) | 50-150 files (curated) |
 | **Purpose** | Complete reference | Learning + specific domains |
@@ -299,10 +299,10 @@ Each skill extracts domain-specific content from feyncal-reference/:
 
 ## Quick Reference
 
-- **Find a function**: `feyncal-reference/feyncalc/Documentation/Markdown/`
-- **Use FIRE**: `feyncal-reference/feynhelpers/Documentation/Mathematica/FIRE/`
-- **Run an example**: `feyncal-reference/feyncalc/Examples/` or `feyncal-reference/feynhelpers/Documentation/Examples/`
-- **Manual**: `feyncal-reference/feynhelpers-manual/FeynHelpersManual.tex` (compile to PDF)
+- **Find a function**: `feyncalc-reference/feyncalc/Documentation/Markdown/`
+- **Use FIRE**: `feyncalc-reference/feynhelpers/Documentation/Mathematica/FIRE/`
+- **Run an example**: `feyncalc-reference/feyncalc/Examples/` or `feyncalc-reference/feynhelpers/Documentation/Examples/`
+- **Manual**: `feyncalc-reference/feynhelpers-manual/FeynHelpersManual.tex` (compile to PDF)
 
 ---
 
