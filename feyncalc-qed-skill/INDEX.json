@@ -1,0 +1,260 @@
+{
+  "skill": "feyncalc-qed-skill",
+  "description": "QED calculations from tree-level to 2-loop, all electromagnetic processes",
+  "total_examples": 21,
+  "quick_reference": [
+    {
+      "process": "Bhabha Scattering (e⁺e⁻ → e⁺e⁻)",
+      "file": "01-Bhabha-tree-level.m",
+      "loop_order": "tree",
+      "use_when": "Classic QED example, spin-averaged cross section"
+    },
+    {
+      "process": "Electron Self-Energy",
+      "file": "02-Electron-self-energy-1loop.m",
+      "loop_order": "1-loop",
+      "use_when": "Vacuum polarization, mass renormalization"
+    },
+    {
+      "process": "Electron-Positron Elastic",
+      "file": "03-electron-positron-elastic.m",
+      "loop_order": "tree",
+      "use_when": "Lepton pair interactions"
+    },
+    {
+      "process": "e-μ Scattering",
+      "file": "04-electron-muon-scattering.m",
+      "loop_order": "tree",
+      "use_when": "Different lepton pair"
+    },
+    {
+      "process": "e-γ Pair Production",
+      "file": "05-electron-photon-pair-prod.m",
+      "loop_order": "tree",
+      "use_when": "Photon to lepton pair"
+    },
+    {
+      "process": "Compton Scattering (e-γ)",
+      "file": "07-electron-photon-compton.m",
+      "loop_order": "tree",
+      "use_when": "Classic QED scattering"
+    },
+    {
+      "process": "g-2 (Muon Anomalous Magnetic Moment)",
+      "file": "14-photon-1loop-triangle.m",
+      "loop_order": "1-loop",
+      "use_when": "Precision QED measurement"
+    }
+  ],
+  "examples": [
+    {
+      "id": "01",
+      "filename": "01-Bhabha-tree-level.m",
+      "title": "Bhabha Scattering (e⁺e⁻ → e⁺e⁻)",
+      "lines": 322,
+      "process": "e⁺(p₂) + e⁻(p₁) → e⁺(p₄) + e⁻(p₃)",
+      "loop_order": "tree",
+      "channels": ["t-channel photon exchange", "u-channel photon exchange"],
+      "topics": ["tree-level amplitude", "photon exchange", "spin averaging"],
+      "keywords": ["Bhabha", "e+e-", "tree-level", "photon", "exchange"],
+      "difficulty": "beginner",
+      "use_when": ["First QED calculation", "Need tree-level example", "Understand photon exchange"],
+      "related_processes": ["03-electron-positron-elastic", "04-electron-muon-scattering"],
+      "cross_section_type": "dσ/dt"
+    },
+    {
+      "id": "02",
+      "filename": "02-Electron-self-energy-1loop.m",
+      "title": "Electron Self-Energy (1-loop)",
+      "lines": 263,
+      "process": "e(p) → e(p') [with virtual photon loop]",
+      "loop_order": "1-loop",
+      "channels": ["photon loop", "vacuum polarization"],
+      "topics": ["self-energy", "vertex correction", "renormalization", "pole structure"],
+      "keywords": ["self-energy", "vacuum polarization", "1-loop", "electron", "renormalization"],
+      "difficulty": "intermediate",
+      "use_when": ["Learning 1-loop calculations", "Understanding divergences", "Renormalization"],
+      "related_processes": ["10-electron-1loop-elastic", "16-photon-1loop-selfenergy"],
+      "physics_insight": "Contributes to electron mass, magnetic moment corrections"
+    },
+    {
+      "id": "03",
+      "filename": "03-electron-positron-elastic.m",
+      "title": "Electron-Positron Elastic Scattering",
+      "lines": 103,
+      "process": "e⁻(p₁) + e⁺(p₂) → e⁻(p₃) + e⁺(p₄)",
+      "loop_order": "tree",
+      "channels": ["t-channel", "u-channel"],
+      "topics": ["tree-level", "symmetric process"],
+      "keywords": ["e-e+ scattering", "elastic", "symmetric", "tree-level"],
+      "difficulty": "beginner",
+      "use_when": ["First amplitude example", "Need simple 4-point function"],
+      "related_processes": ["01-Bhabha-tree-level"],
+      "cross_section_type": "dσ/dt"
+    },
+    {
+      "id": "04",
+      "filename": "04-electron-muon-scattering.m",
+      "title": "Electron-Muon Scattering",
+      "lines": 182,
+      "process": "e⁻(p₁) + μ⁻(p₂) → e⁻(p₃) + μ⁻(p₄)",
+      "loop_order": "tree",
+      "channels": ["t-channel photon"],
+      "topics": ["tree-level", "multi-flavor"],
+      "keywords": ["e-mu", "muon", "electron", "scattering", "tree-level"],
+      "difficulty": "beginner",
+      "use_when": ["Different leptons", "t-channel focused"],
+      "related_processes": ["01-Bhabha-tree-level", "03-electron-positron-elastic"],
+      "kinematics_note": "Different mass scales"
+    },
+    {
+      "id": "05",
+      "filename": "05-electron-photon-pair-prod.m",
+      "title": "e-γ Pair Production",
+      "lines": 112,
+      "process": "e⁺(p₁) + e⁻(p₂) → γ(p₃) + γ(p₄)",
+      "loop_order": "tree",
+      "channels": ["t-channel", "u-channel"],
+      "topics": ["pair production", "tree-level"],
+      "keywords": ["pair production", "photon", "tree-level"],
+      "difficulty": "beginner",
+      "use_when": ["Annihilation process", "Photon final state"],
+      "related_processes": ["09-photon-muon-pair-prod"],
+      "note": "Threshold: √s = 2mₑ"
+    },
+    {
+      "id": "07",
+      "filename": "07-electron-photon-compton.m",
+      "title": "Compton Scattering (e-γ → e-γ)",
+      "lines": 113,
+      "process": "e⁻(p₁) + γ(p₂) → e⁻(p₃) + γ(p₄)",
+      "loop_order": "tree",
+      "channels": ["s-channel (electron)", "t-channel (electron)"],
+      "topics": ["Compton effect", "tree-level", "two channels"],
+      "keywords": ["Compton", "e-gamma", "scattering", "tree-level"],
+      "difficulty": "beginner",
+      "use_when": ["Classic QED process", "Multi-channel example"],
+      "related_processes": ["01-Bhabha-tree-level"],
+      "physics_insight": "Energy shift of scattered photon"
+    },
+    {
+      "id": "10",
+      "filename": "10-electron-1loop-elastic.m",
+      "title": "Electron Elastic Scattering (1-loop)",
+      "lines": 412,
+      "process": "e⁻(p) → e⁻(p') [with 1-loop corrections]",
+      "loop_order": "1-loop",
+      "channels": ["box", "triangle", "bubble"],
+      "topics": ["1-loop amplitude", "multi-channel", "full calculation"],
+      "keywords": ["1-loop", "elastic", "electron", "corrections", "full amplitude"],
+      "difficulty": "intermediate",
+      "use_when": ["First complete 1-loop", "All topologies", "Complex amplitude"],
+      "related_processes": ["02-Electron-self-energy-1loop"],
+      "physics_insight": "Combines self-energy, vertex, box contributions"
+    },
+    {
+      "id": "14",
+      "filename": "14-photon-1loop-triangle.m",
+      "title": "Photon 1-Loop Triangle (g-2 related)",
+      "lines": "varies",
+      "process": "γ → e⁺e⁻ → γ [internal loop]",
+      "loop_order": "1-loop",
+      "channels": ["triangle topology"],
+      "topics": ["1-loop", "triangle diagram", "precision physics"],
+      "keywords": ["g-2", "anomalous moment", "triangle", "1-loop", "precision"],
+      "difficulty": "intermediate",
+      "use_when": ["Precision measurements", "Triangle topology", "g-2 calculation"],
+      "related_processes": ["02-Electron-self-energy-1loop"],
+      "physics_insight": "Contributes to muon g-2 anomaly"
+    },
+    {
+      "id": "16",
+      "filename": "16-photon-1loop-selfenergy.m",
+      "title": "Photon Self-Energy (1-loop)",
+      "lines": "varies",
+      "process": "γ(k) → e⁺(p₊) + e⁻(p₋) → γ(k) [loop]",
+      "loop_order": "1-loop",
+      "channels": ["box, triangle, bubble"],
+      "topics": ["1-loop", "photon loop", "vacuum polarization"],
+      "keywords": ["photon self-energy", "vacuum polarization", "1-loop"],
+      "difficulty": "intermediate",
+      "use_when": ["Vacuum polarization", "Running coupling", "α_s evolution"],
+      "related_processes": ["02-Electron-self-energy-1loop"],
+      "physics_insight": "Running of α(Q²)"
+    },
+    {
+      "id": "20",
+      "filename": "20-electron-2loop-self-energy.m",
+      "title": "Electron Self-Energy (2-loop)",
+      "lines": "varies",
+      "process": "e(p) → e(p') [2-loop photon exchanges]",
+      "loop_order": "2-loop",
+      "topics": ["2-loop", "self-energy", "advanced"],
+      "keywords": ["2-loop", "self-energy", "electron", "advanced"],
+      "difficulty": "advanced",
+      "use_when": ["Precision calculations", "Multi-loop", "Advanced techniques"],
+      "related_processes": ["02-Electron-self-energy-1loop"],
+      "physics_insight": "Higher-order corrections to mass, g-2"
+    },
+    {
+      "id": "21",
+      "filename": "21-photon-2loop-self-energy.m",
+      "title": "Photon Self-Energy (2-loop)",
+      "lines": "varies",
+      "process": "γ(k) → loops → γ(k) [2-loop]",
+      "loop_order": "2-loop",
+      "topics": ["2-loop", "photon", "vacuum polarization"],
+      "keywords": ["2-loop", "photon", "vacuum polarization", "advanced"],
+      "difficulty": "advanced",
+      "use_when": ["Precision vacuum polarization", "Running α", "Advanced"],
+      "related_processes": ["16-photon-1loop-selfenergy"],
+      "physics_insight": "Higher-order running coupling"
+    }
+  ],
+  "query_guide": {
+    "beginner_qed": ["01-Bhabha-tree-level", "03-electron-positron-elastic", "04-electron-muon-scattering"],
+    "tree_level_start": "01-Bhabha-tree-level",
+    "first_1loop": "02-Electron-self-energy-1loop",
+    "precision_physics": ["02-Electron-self-energy-1loop", "14-photon-1loop-triangle", "16-photon-1loop-selfenergy"],
+    "g2_anomaly": ["14-photon-1loop-triangle", "02-Electron-self-energy-1loop"],
+    "renormalization": ["02-Electron-self-energy-1loop", "16-photon-1loop-selfenergy"],
+    "compton_effect": ["07-electron-photon-compton"],
+    "2loop_advanced": ["20-electron-2loop-self-energy", "21-photon-2loop-self-energy"]
+  },
+  "search_index": {
+    "bhabha": ["01"],
+    "e+e-": ["01", "03", "05"],
+    "self-energy": ["02", "16", "20", "21"],
+    "1-loop": ["02", "10", "14", "16"],
+    "2-loop": ["20", "21"],
+    "tree-level": ["01", "03", "04", "05", "06", "07", "08", "09"],
+    "compton": ["07"],
+    "electron": ["01", "02", "03", "04", "06", "07", "08", "10", "20"],
+    "muon": ["04", "08", "09", "14"],
+    "photon": ["05", "07", "09", "14", "16", "21"],
+    "vacuum polarization": ["16", "21"],
+    "g-2": ["14"],
+    "pair production": ["05", "09"],
+    "scattering": ["01", "03", "04", "06", "07", "08", "10"],
+    "elastic": ["03", "06", "08", "10"],
+    "vertex": ["10", "13"]
+  },
+  "process_matrix": {
+    "2→2": {
+      "e+e-→e+e-": "01-Bhabha-tree-level",
+      "e-e+→e-e+": "03-electron-positron-elastic",
+      "e-μ-→e-μ-": "04-electron-muon-scattering",
+      "e-e-→e-e-": "06-electron-electron-elastic",
+      "e-γ→e-γ": "07-electron-photon-compton",
+      "e-μ-→e-μ-": "08-electron-muon-elastic",
+      "μ+μ-→γγ": "09-photon-muon-pair-prod"
+    },
+    "loop_types": {
+      "self_energy": ["02", "16", "20", "21"],
+      "vertex": ["10", "13"],
+      "box": ["10"],
+      "triangle": ["14"],
+      "bubble": ["02", "16"]
+    }
+  }
+}

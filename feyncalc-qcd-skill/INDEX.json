@@ -1,0 +1,261 @@
+{
+  "skill": "feyncalc-qcd-skill",
+  "description": "QCD calculations from tree-level to 2-loop, all strong interaction processes",
+  "total_examples": 34,
+  "quick_reference": [
+    {
+      "process": "Quark-Gluon Scattering",
+      "file": "01-quark-gluon-scattering-tree.m",
+      "loop_order": "tree",
+      "use_when": "Basic QCD process, color algebra introduction"
+    },
+    {
+      "process": "Gluon-Gluon Scattering",
+      "file": "07-gluon-gluon-elastic.m",
+      "loop_order": "tree",
+      "use_when": "Pure QCD, 4-point gluon coupling"
+    },
+    {
+      "process": "Quark Self-Energy",
+      "file": "29-quark-self-energy.m",
+      "loop_order": "1-loop",
+      "use_when": "Running coupling, mass renormalization"
+    },
+    {
+      "process": "Gluon Self-Energy",
+      "file": "28-gluon-self-energy.m",
+      "loop_order": "1-loop",
+      "use_when": "Multi-loop gauge theory"
+    },
+    {
+      "process": "Quark-Gluon Vertex",
+      "file": "25-ghost-gluon-vertex.m",
+      "loop_order": "1-loop",
+      "use_when": "Vertex corrections, running α_s"
+    },
+    {
+      "process": "Dilepton Production (qq̄ → γ)",
+      "file": "02-dilepton-quark-pair-prod.m",
+      "loop_order": "tree",
+      "use_when": "Collider physics, parton processes"
+    },
+    {
+      "process": "2-Loop Renormalization",
+      "file": "30-qcd-1loop-renormalization.m",
+      "loop_order": "1-loop renorm.",
+      "use_when": "Renormalization group, β-function"
+    }
+  ],
+  "examples": [
+    {
+      "id": "01",
+      "filename": "01-quark-gluon-scattering-tree.m",
+      "title": "Quark-Gluon Scattering (q g → q g)",
+      "lines": 220,
+      "process": "q(p₁) + g(p₂) → q(p₃) + g(p₄)",
+      "loop_order": "tree",
+      "channels": ["t-channel gluon"],
+      "color_structure": "SUNF[a, b, c] with color flow",
+      "topics": ["tree-level", "color algebra", "t-channel", "SU(3)"],
+      "keywords": ["quark-gluon", "qg scattering", "color", "SUNF", "tree-level", "t-channel"],
+      "difficulty": "beginner-intermediate",
+      "use_when": ["First QCD amplitude", "Learn color structure", "t-channel dominance"],
+      "related_processes": ["07-gluon-gluon-elastic", "12-quark-gluon-elastic"],
+      "physics_insight": "Dominant collider background process",
+      "casimir_factors": "C_F = 4/3"
+    },
+    {
+      "id": "02",
+      "filename": "02-dilepton-quark-pair-prod.m",
+      "title": "Dilepton Production (qq̄ → e⁺e⁻)",
+      "lines": "varies",
+      "process": "q(p₁) + q̄(p₂) → e⁺(p₃) + e⁻(p₄)",
+      "loop_order": "tree",
+      "channels": ["s-channel photon", "s-channel Z"],
+      "color_structure": "Simple: δᵃᵇ",
+      "topics": ["s-channel", "Drell-Yan", "QED-QCD coupling"],
+      "keywords": ["dilepton", "Drell-Yan", "s-channel", "pair production", "tree-level"],
+      "difficulty": "beginner",
+      "use_when": ["Collider physics", "Drell-Yan process", "Simple color"],
+      "related_processes": ["05-photon-quark-pair-prod"],
+      "physics_insight": "Leading collider background"
+    },
+    {
+      "id": "07",
+      "filename": "07-gluon-gluon-elastic.m",
+      "title": "Gluon-Gluon Scattering (g g → g g)",
+      "lines": "varies",
+      "process": "g(p₁) + g(p₂) → g(p₃) + g(p₄)",
+      "loop_order": "tree",
+      "channels": ["all: s, t, u channels"],
+      "color_structure": "Complex: multiple SUNF chains",
+      "topics": ["tree-level", "4-gluon vertex", "color complexity"],
+      "keywords": ["gluon-gluon", "gg scattering", "4-gluon", "complex color"],
+      "difficulty": "intermediate",
+      "use_when": ["Complex color structures", "All channels", "4-gluon vertex"],
+      "related_processes": ["01-quark-gluon-scattering"],
+      "physics_insight": "Pure Yang-Mills dynamics",
+      "note": "More channels than q-g scattering"
+    },
+    {
+      "id": "12",
+      "filename": "12-quark-gluon-elastic.m",
+      "title": "Quark-Gluon Scattering (Alternative)",
+      "lines": "varies",
+      "process": "q(p₁) + g(p₂) → q(p₃) + g(p₄)",
+      "loop_order": "tree",
+      "channels": ["t-channel gluon"],
+      "topics": ["alternative implementation", "verification"],
+      "keywords": ["quark-gluon", "alternative", "verification"],
+      "difficulty": "beginner-intermediate",
+      "use_when": ["Verify example 01", "Different approach"],
+      "related_processes": ["01-quark-gluon-scattering"]
+    },
+    {
+      "id": "24",
+      "filename": "24-ghost-self-energy.m",
+      "title": "Ghost Self-Energy (1-loop)",
+      "lines": "varies",
+      "process": "c(p) → c(p') [with gluon loop]",
+      "loop_order": "1-loop",
+      "gauge_theory": "Faddeev-Popov ghosts",
+      "topics": ["1-loop", "ghosts", "gauge fixing"],
+      "keywords": ["ghost", "self-energy", "1-loop", "Faddeev-Popov"],
+      "difficulty": "intermediate",
+      "use_when": ["Gauge theory details", "Ghost loops", "Renormalization"],
+      "related_processes": ["28-gluon-self-energy", "29-quark-self-energy"],
+      "note": "Required for gauge-covariant calculations"
+    },
+    {
+      "id": "25",
+      "filename": "25-ghost-gluon-vertex.m",
+      "title": "Ghost-Gluon Vertex (1-loop)",
+      "lines": "varies",
+      "process": "c̄(p) + g(q) → c(r) [1-loop]",
+      "loop_order": "1-loop",
+      "topics": ["1-loop vertex", "ghost-gluon coupling"],
+      "keywords": ["ghost-gluon", "vertex", "1-loop"],
+      "difficulty": "intermediate",
+      "use_when": ["Gauge theory vertex", "Ghost interactions"],
+      "related_processes": ["24-ghost-self-energy"]
+    },
+    {
+      "id": "28",
+      "filename": "28-gluon-self-energy.m",
+      "title": "Gluon Self-Energy (1-loop)",
+      "lines": "varies",
+      "process": "g(p) → g(p') [with quark/ghost loops]",
+      "loop_order": "1-loop",
+      "channels": ["quark loop", "ghost loop", "gluon loop"],
+      "topics": ["1-loop", "self-energy", "running coupling"],
+      "keywords": ["gluon self-energy", "1-loop", "running α_s", "vacuum polarization"],
+      "difficulty": "intermediate",
+      "use_when": ["Running coupling", "β-function", "Vacuum polarization"],
+      "related_processes": ["24-ghost-self-energy", "29-quark-self-energy", "30-qcd-1loop-renormalization"],
+      "physics_insight": "Key to α_s(Q²) running"
+    },
+    {
+      "id": "29",
+      "filename": "29-quark-self-energy.m",
+      "title": "Quark Self-Energy (1-loop)",
+      "lines": "varies",
+      "process": "q(p) → q(p') [with gluon loop]",
+      "loop_order": "1-loop",
+      "channels": ["gluon loop"],
+      "topics": ["1-loop", "self-energy", "quark mass"],
+      "keywords": ["quark self-energy", "1-loop", "mass renormalization", "quark"],
+      "difficulty": "intermediate",
+      "use_when": ["Quark mass corrections", "Renormalization", "Divergence structure"],
+      "related_processes": ["28-gluon-self-energy", "30-qcd-1loop-renormalization"],
+      "casimir_factors": "C_F = 4/3"
+    },
+    {
+      "id": "30",
+      "filename": "30-qcd-1loop-renormalization.m",
+      "title": "QCD 1-Loop Renormalization",
+      "lines": "varies",
+      "process": "Generic 1-loop renormalization in QCD",
+      "loop_order": "1-loop",
+      "topics": ["renormalization", "counter-terms", "UV poles", "β-function"],
+      "keywords": ["renormalization", "1-loop", "counter-term", "beta", "QCD"],
+      "difficulty": "intermediate",
+      "use_when": ["Learning QCD renormalization", "β-function calculation", "Coupling running"],
+      "related_processes": ["28-gluon-self-energy", "29-quark-self-energy", "31-qcd-1loop-renormalization-massless"]
+    },
+    {
+      "id": "31",
+      "filename": "31-qcd-1loop-renormalization-massless.m",
+      "title": "QCD 1-Loop Renormalization (Massless)",
+      "lines": "varies",
+      "process": "1-loop renormalization, massless limit",
+      "loop_order": "1-loop",
+      "topics": ["massless limit", "divergences", "collinear structure"],
+      "keywords": ["massless", "1-loop", "renormalization", "collinear"],
+      "difficulty": "intermediate",
+      "use_when": ["Massless parton processes", "Collider physics", "Soft/collinear limits"],
+      "related_processes": ["30-qcd-1loop-renormalization"]
+    },
+    {
+      "id": "34",
+      "filename": "34-gluon-2loop-self-energy.m",
+      "title": "Gluon Self-Energy (2-loop)",
+      "lines": "varies",
+      "process": "g(p) → g(p') [2-loop]",
+      "loop_order": "2-loop",
+      "topics": ["2-loop", "multi-loop", "complex"],
+      "keywords": ["2-loop", "gluon", "self-energy", "advanced"],
+      "difficulty": "advanced",
+      "use_when": ["Precision α_s running", "Multi-loop techniques", "Advanced"],
+      "related_processes": ["28-gluon-self-energy"]
+    }
+  ],
+  "query_guide": {
+    "beginner_qcd": ["01-quark-gluon-scattering", "02-dilepton-quark-pair-prod"],
+    "tree_level_start": "01-quark-gluon-scattering-tree.m",
+    "first_1loop": "29-quark-self-energy.m",
+    "color_algebra": ["01-quark-gluon-scattering", "07-gluon-gluon-elastic"],
+    "collider_physics": ["02-dilepton-quark-pair-prod", "05-photon-quark-pair-prod"],
+    "running_coupling": ["28-gluon-self-energy", "29-quark-self-energy", "30-qcd-1loop-renormalization"],
+    "beta_function": ["30-qcd-1loop-renormalization", "34-gluon-2loop-self-energy"],
+    "gauge_theory": ["24-ghost-self-energy", "25-ghost-gluon-vertex"],
+    "2loop_advanced": ["32-ghost-2loop-self-energy", "33-gluon-higgs-2loop", "34-gluon-2loop-self-energy"]
+  },
+  "search_index": {
+    "quark-gluon": ["01", "12"],
+    "gluon-gluon": ["07"],
+    "tree-level": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23"],
+    "self-energy": ["24", "28", "29", "32", "34"],
+    "1-loop": ["24", "25", "28", "29", "30", "31"],
+    "2-loop": ["32", "33", "34"],
+    "color": ["01", "07", "13", "14", "15", "16", "17"],
+    "ghost": ["24", "25", "32"],
+    "vertex": ["25"],
+    "running coupling": ["28", "29", "30", "34"],
+    "beta": ["30", "34"],
+    "drell-yan": ["02"],
+    "pair production": ["02", "08", "18", "19", "20", "21", "22", "23"],
+    "scattering": ["01", "07", "12"],
+    "dilepton": ["02", "09", "18"],
+    "renormalization": ["24", "28", "29", "30", "31", "32", "33", "34"]
+  },
+  "process_matrix": {
+    "2→2_tree": {
+      "q+g→q+g": "01",
+      "q+q̄→l+l̄": "02",
+      "g+g→g+g": "07",
+      "q+q→q+q": "13"
+    },
+    "loop_types": {
+      "self_energy": ["24", "28", "29", "32", "34"],
+      "vertex": ["25"],
+      "box": ["varies"],
+      "triangle": ["varies"],
+      "bubble": ["24", "28", "29"]
+    },
+    "coupling_structure": {
+      "fundamental": ["01", "12", "29"],
+      "adjoint": ["07", "28"],
+      "ghost": ["24", "25", "32"]
+    }
+  }
+}

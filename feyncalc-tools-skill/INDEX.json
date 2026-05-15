@@ -1,0 +1,247 @@
+{
+  "skill": "feyncalc-tools-skill",
+  "description": "Advanced calculation tools: FIRE, Kira, FIESTA, LoopTools, PySecDec, Package-X",
+  "total_examples": 8,
+  "quick_reference": [
+    {
+      "tool": "LoopTools",
+      "file": "02-LoopTools-1loop-integrals.m",
+      "use_when": "Fast 1-loop numerical evaluation"
+    },
+    {
+      "tool": "FIRE",
+      "file": "01-FIRE-ibp-reduction.m",
+      "use_when": "Multi-loop IBP reduction"
+    },
+    {
+      "tool": "Package-X",
+      "file": "varies",
+      "use_when": "Exact 1-loop symbolic evaluation"
+    },
+    {
+      "tool": "FIESTA",
+      "file": "varies",
+      "use_when": "Multi-loop numerical integration"
+    }
+  ],
+  "examples": [
+    {
+      "id": "01",
+      "filename": "01-FIRE-ibp-reduction.m",
+      "title": "FIRE IBP Reduction Workflow",
+      "lines": 200,
+      "tool": "FIRE",
+      "loop_order": "Multi-loop",
+      "use_case": "Reduce multi-loop integrals to Master Integrals",
+      "topics": ["IBP relations", "integration-by-parts", "reduction", "topology"],
+      "keywords": ["FIRE", "IBP", "reduction", "loop integral", "master integral"],
+      "difficulty": "intermediate-advanced",
+      "prerequisites": ["FeynCalc basics", "Loop integral theory"],
+      "workflow": [
+        "1. Define topology (FCTopology)",
+        "2. Generate IBP config (FIRECreateConfigFile)",
+        "3. Run FIRE (FIREBurn)",
+        "4. Import results (FIREImportResults)",
+        "5. Get Master Integrals"
+      ],
+      "performance": "10-300 seconds depending on complexity",
+      "related_tools": ["Kira", "FIESTA"],
+      "when_to_use": "2-3 loop calculations, need symbolic reduction"
+    },
+    {
+      "id": "02",
+      "filename": "02-LoopTools-1loop-integrals.m",
+      "title": "LoopTools 1-Loop Numerical Evaluation",
+      "lines": 180,
+      "tool": "LoopTools",
+      "loop_order": "1-loop",
+      "use_case": "Evaluate Passarino-Veltman integrals numerically",
+      "topics": ["A0", "B0", "C0", "D0", "1-loop scalar", "tensor integrals"],
+      "keywords": ["LoopTools", "1-loop", "numerical", "A0", "B0", "C0", "D0", "Passarino-Veltman"],
+      "difficulty": "beginner-intermediate",
+      "prerequisites": ["Understand 1-loop topologies"],
+      "integrals_covered": [
+        "A0 (tadpole)",
+        "B0 (bubble)",
+        "C0 (triangle)",
+        "D0 (box)",
+        "B00, B11 (tensor B)",
+        "C00, C11, C12 (tensor C)",
+        "D00, D11, D12, D13, D14 (tensor D)"
+      ],
+      "performance": "<1 microsecond per integral",
+      "related_tools": ["Package-X", "FIESTA for multi-loop"],
+      "when_to_use": "1-loop calculations, need fast numerical results"
+    },
+    {
+      "id": "03",
+      "filename": "02-master-integral-topologies.m",
+      "title": "Master Integral Topology Classification",
+      "lines": "varies",
+      "tool": "General",
+      "loop_order": "Multi-loop",
+      "use_case": "Understand and classify loop integral topologies",
+      "topics": ["topology", "propagators", "topological classification", "complexity"],
+      "keywords": ["topology", "master integral", "classification", "propagators"],
+      "difficulty": "intermediate",
+      "when_to_use": "Planning multi-loop reductions"
+    },
+    {
+      "id": "04",
+      "filename": "03-gross-neveu-multiloop-tid.m",
+      "title": "Gross-Neveu Model: Multi-Loop TID",
+      "lines": "varies",
+      "tool": "TID (Tensor Integral Decomposition)",
+      "loop_order": "Multi-loop",
+      "use_case": "Tensor decomposition in non-Abelian gauge theory",
+      "topics": ["tensor decomposition", "gauge theory", "complexity"],
+      "keywords": ["TID", "tensor", "decomposition", "Gross-Neveu"],
+      "difficulty": "advanced",
+      "when_to_use": "Complex gauge theory with tensor structures"
+    },
+    {
+      "id": "05",
+      "filename": "04-verify-tid-oneloop.m",
+      "title": "Verify TID: One-Loop",
+      "lines": "varies",
+      "tool": "TID",
+      "loop_order": "1-loop",
+      "use_case": "Verify tensor decomposition correctness at 1-loop",
+      "topics": ["verification", "tensor decomposition", "1-loop"],
+      "keywords": ["TID", "verify", "1-loop", "test"],
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "06",
+      "filename": "05-verify-tid-twoloop.m",
+      "title": "Verify TID: Two-Loop",
+      "lines": "varies",
+      "tool": "TID",
+      "loop_order": "2-loop",
+      "use_case": "Verify tensor decomposition at 2-loop level",
+      "topics": ["verification", "tensor decomposition", "2-loop"],
+      "keywords": ["TID", "verify", "2-loop", "test"],
+      "difficulty": "intermediate-advanced"
+    },
+    {
+      "id": "07",
+      "filename": "06-verify-tid-threeloop.m",
+      "title": "Verify TID: Three-Loop",
+      "lines": "varies",
+      "tool": "TID",
+      "loop_order": "3-loop",
+      "use_case": "Verify tensor decomposition at 3-loop level",
+      "topics": ["verification", "tensor decomposition", "3-loop"],
+      "keywords": ["TID", "verify", "3-loop", "test"],
+      "difficulty": "advanced"
+    },
+    {
+      "id": "08",
+      "filename": "07-ew-higgs-decay.m",
+      "title": "Electroweak Higgs Decay (Complex Example)",
+      "lines": "varies",
+      "tool": "Multiple tools",
+      "loop_order": "1-2 loop",
+      "use_case": "Complete complex calculation combining multiple tools",
+      "topics": ["Higgs", "electroweak", "multi-tool", "integration"],
+      "keywords": ["Higgs", "decay", "electroweak", "complex", "multi-tool"],
+      "difficulty": "advanced",
+      "when_to_use": "Understand how to combine different tools"
+    }
+  ],
+  "tool_selection_quick": {
+    "1_loop_numerical": {
+      "tool": "LoopTools",
+      "file": "02-LoopTools-1loop-integrals.m",
+      "speed": "Fastest",
+      "accuracy": "~15 digits",
+      "best_for": "Quick numerical 1-loop results"
+    },
+    "1_loop_symbolic": {
+      "tool": "Package-X",
+      "file": "varies",
+      "speed": "Fast",
+      "accuracy": "Exact",
+      "best_for": "Symbolic 1-loop expressions"
+    },
+    "multi_loop_reduction": {
+      "tool": "FIRE or Kira",
+      "file": "01-FIRE-ibp-reduction.m",
+      "speed": "Medium (10 sec - 10 min)",
+      "best_for": "2-3 loop IBP reduction"
+    },
+    "multi_loop_numerical": {
+      "tool": "FIESTA or PySecDec",
+      "file": "varies",
+      "speed": "Slow",
+      "accuracy": "Configurable",
+      "best_for": "Multi-loop numerical integration"
+    }
+  },
+  "query_guide": {
+    "first_tool": "02-LoopTools-1loop-integrals.m",
+    "1loop_eval": ["02-LoopTools-1loop-integrals.m"],
+    "ibp_reduction": ["01-FIRE-ibp-reduction.m"],
+    "tensor_decomposition": ["04-verify-tid-oneloop.m", "05-verify-tid-twoloop.m", "06-verify-tid-threeloop.m"],
+    "complex_process": ["07-ew-higgs-decay.m"],
+    "master_integrals": ["03-master-integral-topologies.m"]
+  },
+  "search_index": {
+    "looptools": ["02"],
+    "fire": ["01"],
+    "kira": [],
+    "fiesta": [],
+    "package-x": [],
+    "tid": ["04", "05", "06"],
+    "ibp": ["01"],
+    "reduction": ["01"],
+    "1-loop": ["02", "05"],
+    "2-loop": ["06"],
+    "3-loop": ["07"],
+    "numerical": ["02"],
+    "symbolic": [],
+    "master integral": ["03"],
+    "topology": ["03"],
+    "tensor": ["04", "05", "06"],
+    "verification": ["05", "06", "07"],
+    "higgs": ["08"]
+  },
+  "tool_comparison": {
+    "looptools": {
+      "loop_order": "1-loop only",
+      "speed": "Fastest",
+      "symbolic": false,
+      "file": "02-LoopTools-1loop-integrals.m",
+      "use_when": "Need fast 1-loop numerical results"
+    },
+    "fire": {
+      "loop_order": "Multi-loop",
+      "complexity": "High (complex setup)",
+      "use_case": "IBP reduction",
+      "file": "01-FIRE-ibp-reduction.m"
+    },
+    "kira": {
+      "loop_order": "Multi-loop",
+      "complexity": "High",
+      "use_case": "Differential equations, IBP"
+    },
+    "fiesta": {
+      "loop_order": "Multi-loop",
+      "complexity": "Medium",
+      "symbolic": false,
+      "use_case": "Numerical integration"
+    },
+    "package-x": {
+      "loop_order": "1-loop only",
+      "complexity": "Low",
+      "symbolic": true,
+      "use_case": "Exact 1-loop symbolic"
+    },
+    "pysecd": {
+      "loop_order": "Multi-loop",
+      "complexity": "Medium",
+      "symbolic": false,
+      "use_case": "General numerical integration"
+    }
+  }
+}

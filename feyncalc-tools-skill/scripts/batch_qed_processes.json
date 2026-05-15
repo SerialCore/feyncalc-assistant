@@ -1,0 +1,131 @@
+{
+  "metadata": {
+    "description": "FeynCalc Batch Configuration - QED Processes",
+    "created": "2026-05-15",
+    "example": "Multi-process QED calculation batch",
+    "instructions": "Run with: python3 batch_runner.py batch_qed_processes.json --workers 4"
+  },
+  "configuration": {
+    "num_workers": 4,
+    "timeout_per_job": 300,
+    "output_directory": "./batch_results/"
+  },
+  "jobs": [
+    {
+      "id": "QED_001",
+      "name": "Compton Scattering - Tree",
+      "process": "γ(k) + e(p) → γ(k') + e(p')",
+      "complexity": "tree",
+      "timeout": 60,
+      "output": "compton_tree.txt",
+      "code": "<<FeynCalc`; FCClearScalarProducts[]; ScalarProduct[k,k]=0; ScalarProduct[p,p]=m_e^2; Print[\"Compton tree setup\"];"
+    },
+    {
+      "id": "QED_002",
+      "name": "Electron g-2 - 1-Loop",
+      "process": "g_e = (g-2)/2 at 1-loop",
+      "complexity": "1-loop",
+      "timeout": 120,
+      "output": "electron_g2_1loop.txt",
+      "code": "<<FeynCalc`; <<FeynHelpers`; FCClearScalarProducts[]; Print[\"Electron g-2 1-loop setup\"];"
+    },
+    {
+      "id": "QED_003",
+      "name": "Bhabha Scattering - Tree",
+      "process": "e+ e- → e+ e-",
+      "complexity": "tree",
+      "timeout": 90,
+      "output": "bhabha_tree.txt",
+      "code": "<<FeynCalc`; FCClearScalarProducts[]; Print[\"Bhabha tree scattering\"];"
+    },
+    {
+      "id": "QED_004",
+      "name": "Photon Self-Energy - 1-Loop",
+      "process": "γ → γ (vacuum polarization)",
+      "complexity": "1-loop",
+      "timeout": 150,
+      "output": "photon_self_energy_1loop.txt",
+      "code": "<<FeynCalc`; FCClearScalarProducts[]; Print[\"Photon self-energy 1-loop\"];"
+    },
+    {
+      "id": "QED_005",
+      "name": "e+e- → μ+μ- Production - Tree",
+      "process": "e+ e- → μ+ μ-",
+      "complexity": "tree",
+      "timeout": 75,
+      "output": "epm_to_mupm_tree.txt",
+      "code": "<<FeynCalc`; FCClearScalarProducts[]; Print[\"Electron-positron to muon pair production\"];"
+    },
+    {
+      "id": "QED_006",
+      "name": "Electron Self-Energy - 1-Loop",
+      "process": "e → e (self-energy correction)",
+      "complexity": "1-loop",
+      "timeout": 120,
+      "output": "electron_self_energy_1loop.txt",
+      "code": "<<FeynCalc`; FCClearScalarProducts[]; Print[\"Electron self-energy 1-loop\"];"
+    },
+    {
+      "id": "QED_007",
+      "name": "Pair Production - Tree",
+      "process": "γ → e+ e-",
+      "complexity": "tree",
+      "timeout": 60,
+      "output": "pair_production_tree.txt",
+      "code": "<<FeynCalc`; FCClearScalarProducts[]; Print[\"Pair production tree level\"];"
+    },
+    {
+      "id": "QED_008",
+      "name": "Vertex Correction - 1-Loop",
+      "process": "e-γ-e vertex (1-loop)",
+      "complexity": "1-loop",
+      "timeout": 180,
+      "output": "vertex_correction_1loop.txt",
+      "code": "<<FeynCalc`; <<FeynHelpers`; FCClearScalarProducts[]; Print[\"Vertex correction 1-loop\"];"
+    },
+    {
+      "id": "QED_009",
+      "name": "Compton Scattering - 1-Loop",
+      "process": "γ e → γ e (1-loop correction)",
+      "complexity": "1-loop",
+      "timeout": 200,
+      "output": "compton_1loop.txt",
+      "code": "<<FeynCalc`; <<FeynHelpers`; FCClearScalarProducts[]; Print[\"Compton 1-loop\"];"
+    },
+    {
+      "id": "QED_010",
+      "name": "Electron g-2 - 2-Loop",
+      "process": "g_e at 2-loop (Schwinger formula extension)",
+      "complexity": "2-loop",
+      "timeout": 300,
+      "output": "electron_g2_2loop.txt",
+      "code": "<<FeynCalc`; <<FeynHelpers`; FCClearScalarProducts[]; Print[\"Electron g-2 2-loop\"];"
+    },
+    {
+      "id": "QED_011",
+      "name": "Bhabha with Box - 1-Loop",
+      "process": "e+ e- → e+ e- (box diagram)",
+      "complexity": "1-loop",
+      "timeout": 240,
+      "output": "bhabha_box_1loop.txt",
+      "code": "<<FeynCalc`; <<FeynHelpers`; FCClearScalarProducts[]; Print[\"Bhabha with box diagram\"];"
+    },
+    {
+      "id": "QED_012",
+      "name": "Running Coupling α(Q2)",
+      "process": "Fine-structure constant running",
+      "complexity": "renormalization",
+      "timeout": 120,
+      "output": "running_coupling.txt",
+      "code": "<<FeynCalc`; Print[\"QED running coupling calculation\"];"
+    }
+  ],
+  "notes": [
+    "Each job runs independently with timeout protection",
+    "Parallel execution reduces total runtime significantly",
+    "Results stored in batch_results/ directory",
+    "Use --sequential flag for debugging individual jobs",
+    "Total estimated runtime (sequential): ~30 minutes",
+    "Total estimated runtime (4 workers): ~10 minutes"
+  ]
+}

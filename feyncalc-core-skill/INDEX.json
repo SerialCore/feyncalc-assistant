@@ -1,0 +1,180 @@
+{
+  "skill": "feyncalc-core-skill",
+  "description": "FeynCalc foundation - Lorentz algebra, Dirac matrices, kinematics",
+  "total_examples": 8,
+  "examples": [
+    {
+      "id": "01",
+      "filename": "01-lorentz-vectors-metrics.m",
+      "title": "Lorentz Vectors & Metric Tensors",
+      "lines": 191,
+      "topics": ["4-vectors", "scalar products", "metric tensor", "index contraction"],
+      "keywords": ["FVD", "SPD", "Pair", "Contract", "LorentzIndex", "metric"],
+      "difficulty": "beginner",
+      "learning_time": "30-45 minutes",
+      "covers": {
+        "concepts": ["Minkowski metric", "4-vector algebra", "invariant products"],
+        "functions": ["FVD", "SPD", "Pair", "Contract", "SetMandelstamVariables"],
+        "operations": ["scalar product computation", "index contraction", "metric operations"]
+      },
+      "use_when": ["Learning basic 4-vector operations", "Need to understand scalar products", "Working with Lorentz invariants"],
+      "related_examples": ["03-kinematics-setup"],
+      "prerequisites": ["Basic Mathematica syntax"]
+    },
+    {
+      "id": "02",
+      "filename": "02-dirac-spinors.m",
+      "title": "Dirac Matrices & Spinor Objects",
+      "lines": 228,
+      "topics": ["gamma matrices", "spinors", "Dirac traces", "chirality"],
+      "keywords": ["DiracMatrix", "Spinor", "DiracTrace", "DiracGamma", "ChiralityProjector"],
+      "difficulty": "beginner",
+      "learning_time": "45-60 minutes",
+      "covers": {
+        "concepts": ["Clifford algebra", "Dirac equation", "spinor representations", "trace theorems"],
+        "functions": ["DiracMatrix", "Spinor", "DiracTrace", "DiracGamma", "ChiralityProjector"],
+        "operations": ["Dirac matrix chains", "trace computation", "spinor contractions"]
+      },
+      "use_when": ["Computing fermionic amplitudes", "Need spinor algebra", "Working with fermion traces"],
+      "related_examples": ["01-lorentz-vectors-metrics", "03-kinematics-setup"],
+      "prerequisites": ["Quantum field theory basics", "Understanding of gamma matrices"]
+    },
+    {
+      "id": "03",
+      "filename": "03-kinematics-setup.m",
+      "title": "Kinematics & Mandelstam Variables",
+      "lines": 263,
+      "topics": ["Mandelstam variables", "on-shell conditions", "2-2 scattering", "COM frame"],
+      "keywords": ["SetMandelstamVariables", "ScalarProduct", "on-shell", "s", "t", "u"],
+      "difficulty": "beginner",
+      "learning_time": "45-60 minutes",
+      "covers": {
+        "concepts": ["Mandelstam decomposition", "kinematic constraints", "on-shell conditions", "Lorentz invariants"],
+        "functions": ["SetMandelstamVariables", "ScalarProduct", "MandelstamReduce"],
+        "operations": ["Mandelstam setup", "constraint application", "invariant computation"]
+      },
+      "use_when": ["Setting up any 2→2 scattering process", "Need kinematic constraints", "Working with on-shell amplitudes"],
+      "related_examples": ["01-lorentz-vectors-metrics", "02-dirac-spinors"],
+      "prerequisites": ["Lorentz invariants", "Mandelstam variables in QFT"]
+    },
+    {
+      "id": "04",
+      "filename": "04-data-structures.m",
+      "title": "FeynCalc Objects & Data Structures",
+      "lines": 276,
+      "topics": ["LorentzIndex", "CartesianIndex", "SUNIndex", "FeynAmpDenominator"],
+      "keywords": ["LorentzIndex", "CartesianIndex", "SUNIndex", "Contract", "FCRenameDummyIndices"],
+      "difficulty": "intermediate",
+      "learning_time": "60-90 minutes",
+      "covers": {
+        "concepts": ["Index management", "color structures", "loop propagators", "tensor representation"],
+        "functions": ["LorentzIndex", "CartesianIndex", "SUNIndex", "Contract", "Collect2"],
+        "operations": ["index contraction", "dummy index renaming", "structure manipulation"]
+      },
+      "use_when": ["Working with complex index structures", "Need to understand FeynCalc internals", "Manipulating loop expressions"],
+      "related_examples": ["01-lorentz-vectors-metrics", "02-dirac-spinors"],
+      "prerequisites": ["All beginner examples recommended"]
+    },
+    {
+      "id": "05",
+      "filename": "05-phi4-oneloop-basic.m",
+      "title": "φ⁴ Theory: One-Loop Basic Calculation",
+      "lines": 169,
+      "topics": ["one-loop", "scalar theory", "loop integrals", "OneLoopSimplify"],
+      "keywords": ["OneLoop", "OneLoopSimplify", "FeynAmpDenominator", "loop integral"],
+      "difficulty": "intermediate",
+      "learning_time": "60-90 minutes",
+      "covers": {
+        "concepts": ["1-loop calculation basics", "scalar integrals", "loop propagators", "integral evaluation"],
+        "functions": ["OneLoop", "OneLoopSimplify", "Integral"],
+        "operations": ["1-loop amplitude construction", "integral simplification"]
+      },
+      "use_when": ["First 1-loop calculation", "Learning loop mechanics", "Testing integral evaluation"],
+      "related_examples": ["01-04", "06-07"],
+      "prerequisites": ["Examples 01-04"]
+    },
+    {
+      "id": "06",
+      "filename": "06-phi3-renormalization.m",
+      "title": "φ³ Theory: Renormalization & Counter-Terms",
+      "lines": 229,
+      "topics": ["renormalization", "counter-terms", "one-loop", "beta function"],
+      "keywords": ["counter-term", "renormalization", "beta", "divergence", "1/epsilon"],
+      "difficulty": "intermediate",
+      "learning_time": "90-120 minutes",
+      "covers": {
+        "concepts": ["UV divergences", "counter-term structure", "renormalization schemes", "beta functions"],
+        "functions": ["OneLoopSimplify", "Series", "expansion in epsilon"],
+        "operations": ["pole extraction", "counter-term calculation", "divergence handling"]
+      },
+      "use_when": ["Understanding renormalization", "Computing beta functions", "Handling divergences"],
+      "related_examples": ["05-phi4-oneloop-basic", "07-yukawa-renormalization"],
+      "prerequisites": ["Examples 01-05", "Understanding of regularization"]
+    },
+    {
+      "id": "07",
+      "filename": "07-yukawa-renormalization.m",
+      "title": "Yukawa Theory: Fermion Renormalization",
+      "lines": 304,
+      "topics": ["Yukawa coupling", "fermion renormalization", "one-loop", "wave function renormalization"],
+      "keywords": ["Yukawa", "fermion", "wave function", "Z-factor", "renormalization"],
+      "difficulty": "advanced",
+      "learning_time": "120-150 minutes",
+      "covers": {
+        "concepts": ["fermion renormalization", "wave function factors", "coupling renormalization", "mass renormalization"],
+        "functions": ["DiracTrace", "OneLoopSimplify", "Series"],
+        "operations": ["fermion amplitude construction", "Z-factor extraction", "pole structure analysis"]
+      },
+      "use_when": ["Fermion theory calculations", "Understanding Z-factors", "Advanced renormalization"],
+      "related_examples": ["02-dirac-spinors", "06-phi3-renormalization"],
+      "prerequisites": ["Examples 01-06", "Advanced QFT"]
+    },
+    {
+      "id": "08",
+      "filename": "08-feynrules-phi3-generation.m",
+      "title": "FeynRules: Automatic Model Implementation",
+      "lines": 50,
+      "topics": ["FeynRules", "model definition", "automatic generation"],
+      "keywords": ["FeynRules", "model", "Lagrangian", "automatic"],
+      "difficulty": "intermediate",
+      "learning_time": "30-45 minutes",
+      "covers": {
+        "concepts": ["model implementation automation", "Lagrangian specification"],
+        "functions": ["FeynRules interface functions"],
+        "operations": ["automatic rule generation"]
+      },
+      "use_when": ["Need to implement custom models", "Want automated diagram generation"],
+      "related_examples": ["05-06-07"],
+      "prerequisites": ["Examples 01-04"]
+    }
+  ],
+  "query_guide": {
+    "beginner_start": "01 → 02 → 03 → 04",
+    "want_loops": "05 → 06 → 07",
+    "fermions": ["02-dirac-spinors", "07-yukawa-renormalization"],
+    "scalars": ["01-lorentz-vectors-metrics", "05-phi4-oneloop-basic", "06-phi3-renormalization"],
+    "renormalization": ["06-phi3-renormalization", "07-yukawa-renormalization"],
+    "one_loop": ["05-phi4-oneloop-basic", "06-phi3-renormalization", "07-yukawa-renormalization"]
+  },
+  "search_index": {
+    "vectors": ["01"],
+    "metrics": ["01"],
+    "4-vector": ["01"],
+    "scalar product": ["01", "03"],
+    "lorentz": ["01", "03"],
+    "dirac": ["02"],
+    "spinor": ["02"],
+    "gamma matrix": ["02"],
+    "fermi": ["02", "07"],
+    "mandelstam": ["03"],
+    "kinematics": ["03"],
+    "on-shell": ["03"],
+    "scattering": ["03"],
+    "loop": ["05", "06", "07"],
+    "one-loop": ["05", "06", "07"],
+    "renormalization": ["06", "07"],
+    "counter-term": ["06", "07"],
+    "yukawa": ["07"],
+    "feynrules": ["08"]
+  }
+}
